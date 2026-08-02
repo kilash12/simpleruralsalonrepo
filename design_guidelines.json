@@ -1,0 +1,164 @@
+{
+  "app_name": "RuralSalon",
+  "personality": "3 Editorial Mobile LIGHT",
+  "personality_one_liner": "An elegant, premium, and calm beauty experience where typography and refined spacing build trust for both customers and salon owners.",
+  "color": {
+    "surface": "#FAFAF8",
+    "onSurface": "#1A1D1A",
+    "surfaceSecondary": "#F1F3EE",
+    "onSurfaceSecondary": "#2C332D",
+    "surfaceTertiary": "#E5E8E0",
+    "onSurfaceTertiary": "#2C332D",
+    "surfaceInverse": "#1C241E",
+    "onSurfaceInverse": "#FFFFFF",
+    "brand": "#2A5741",
+    "brandPrimary": "#2A5741",
+    "onBrandPrimary": "#FFFFFF",
+    "brandSecondary": "#4A7A61",
+    "onBrandSecondary": "#FFFFFF",
+    "brandTertiary": "#E0E8E3",
+    "onBrandTertiary": "#1F4231",
+    "success": "#2D6646",
+    "onSuccess": "#FFFFFF",
+    "warning": "#B27A24",
+    "onWarning": "#FFFFFF",
+    "error": "#9E3636",
+    "onError": "#FFFFFF",
+    "info": "#4A6E7A",
+    "onInfo": "#FFFFFF",
+    "border": "#E5E8E0",
+    "borderStrong": "#B8C2B9",
+    "divider": "#E5E8E0"
+  },
+  "typography": {
+    "displayFontFamily": "Cormorant Garamond",
+    "textFontFamily": "DM Sans",
+    "scale": {
+      "sm": 12,
+      "base": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 24
+    }
+  },
+  "spacing": {
+    "rule": "Generous vertical breathing room. Use xl/2xl between major sections to let typography and content carry the personality.",
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius_tokens": {
+    "sm": 0,
+    "md": 6,
+    "lg": 12,
+    "pill": 999
+  },
+  "shadow_tier": 0,
+  "navigation": "bottom_tabs",
+  "icon_set": "Feather",
+  "glassmorphism": {
+    "enabled": false,
+    "do's": [
+      "Avoid heavy glassmorphism to maintain the clean Editorial text-led personality."
+    ],
+    "dont's": [
+      "No blurred floating cards or heavy frosted nav bars. Use solid surfaceSecondary or borders for elevation."
+    ]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "expo-glass-effect",
+      "android": "expo-blur",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "blur": "expo-blur",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler"
+  },
+  "screens": [
+    {
+      "name": "Customer Home",
+      "purpose": "Discover salons, search for services, and view nearby premium beauty businesses.",
+      "states": {
+        "loading": "Centered spinner matching brand color.",
+        "empty": "No nearby salons found. Elegant illustration with a CTA to expand search radius.",
+        "error": "Unable to load salons. Text describing the issue + Retry button."
+      },
+      "layout": "Top section: Search bar and location selector. Horizontal scrolling categories (Hair, Nails, Skin) using brandTertiary tinted chips. Vertical list of 'Featured Salons' with full-bleed cover images, top-down gradient scrim, and serif titles. Use generous editorial spacing between sections."
+    },
+    {
+      "name": "Salon Profile (Customer)",
+      "purpose": "View salon details, browse services, read reviews, and initiate booking.",
+      "states": {
+        "loading": "Skeleton loader for header and service list.",
+        "empty": "Salon has no listed services yet.",
+        "error": "Failed to load salon details. Retry button."
+      },
+      "layout": "Large hero cover image with dark bottom scrim. Salon name in large serif (Cormorant Garamond) overlaid at bottom left. Content below: Segmented control or horizontal tabs for Services, Reviews, About. Service list uses simple divider lines (no heavy cards), showing name, duration, and price. Primary 'Book' CTA sticky at the bottom."
+    },
+    {
+      "name": "Booking Flow (Customer)",
+      "purpose": "Select date/time, confirm service, and pay via Stripe.",
+      "states": {
+        "loading": "Spinner while fetching available time slots.",
+        "empty": "No available slots for the selected date.",
+        "error": "Payment failed or time slot no longer available. Clear error message."
+      },
+      "layout": "Step 1: Horizontal scrolling calendar strip for dates. Wrap-based grid for available times in brandTertiary chips. Step 2: Order summary (editorial receipt style with thin dividers). Step 3: Stripe payment integration. Fixed 'Confirm & Pay' button at the bottom."
+    },
+    {
+      "name": "Owner Dashboard (Seller)",
+      "purpose": "Command center for the salon owner to view today's KPIs and manage operations.",
+      "states": {
+        "loading": "Skeleton cards for metrics and upcoming appointments.",
+        "empty": "No appointments today. Friendly prompt to share the booking link.",
+        "error": "Could not fetch dashboard metrics. Retry button."
+      },
+      "layout": "Single-column layout. Top app bar with salon name and date toggle. Hero KPI card (surfaceSecondary) showing Today's Revenue and Appointments in large serif numbers. Quick Action row (Add Booking, Manage Services). 'Upcoming Appointments' list below with clean typography and right-aligned action icons."
+    },
+    {
+      "name": "Owner Services Management",
+      "purpose": "CRUD interface for the salon owner to manage categories and services.",
+      "states": {
+        "loading": "Spinner for the list.",
+        "empty": "No services added. 'Add your first service' CTA.",
+        "error": "Failed to save or fetch services. Retry button."
+      },
+      "layout": "List of categories with nested services. Clean list items with thin bottom dividers. Price on the right. Tapping a service opens a bottom sheet or screen with form inputs (labels above inputs, no floating labels) to edit details. FAB or sticky bottom button to 'Add New Service'."
+    }
+  ],
+  "images": {
+    "hero_salon_exterior": {
+      "url": "https://images.unsplash.com/photo-1759142235060-3191ee596c81?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODR8MHwxfHNlYXJjaHwzfHxwcmVtaXVtJTIwbW9kZXJuJTIwc2Fsb24lMjBpbnRlcmlvcnxlbnwwfHx8fDE3ODU2NDgxODJ8MA&ixlib=rb-4.1.0&q=85",
+      "alt": "Modern premium salon exterior at night with neon sign"
+    },
+    "onboarding_beauty": {
+      "url": "https://images.unsplash.com/photo-1546877625-cb8c71916608?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzF8MHwxfHNlYXJjaHwyfHx3b21hbiUyMG1vZGVybiUyMGhhaXJzdHlsZSUyMGJlYXV0eXxlbnwwfHx8fDE3ODU2NDgxODJ8MA&ixlib=rb-4.1.0&q=85",
+      "alt": "Smiling woman with modern hairstyle highlighting beauty and self-care"
+    },
+    "service_skincare_shelves": {
+      "url": "https://images.unsplash.com/photo-1760862652442-e8ff7ebdd2f8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODR8MHwxfHNlYXJjaHwyfHxwcmVtaXVtJTIwbW9kZXJuJTIwc2Fsb24lMjBpbnRlcmlvcnxlbnwwfHx8fDE3ODU2NDgxODJ8MA&ixlib=rb-4.1.0&q=85",
+      "alt": "Shelves with premium skincare products in a salon setting"
+    },
+    "service_spa_massage": {
+      "url": "https://images.unsplash.com/photo-1639162906614-0603b0ae95fd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA4Mzl8MHwxfHNlYXJjaHwxfHxiZWF1dHklMjBzcGElMjBtYXNzYWdlJTIwbmF0dXJhbHxlbnwwfHx8fDE3ODU2NDgxODN8MA&ixlib=rb-4.1.0&q=85",
+      "alt": "Woman receiving a back massage at a natural spa"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Follow the '3 Editorial Mobile LIGHT' personality rigidly. The app should feel premium and trustworthy, leveraging typography and spacing rather than heavily styled cards and shadows.",
+    "Use 'Cormorant Garamond' (serif) exclusively for large headings (salon names, major screen titles, dashboard numbers) to give the premium beauty feel.",
+    "Use 'DM Sans' (sans-serif) for all body text, UI elements, labels, and metadata to maintain high legibility.",
+    "Strictly avoid all shades of blue, purple, and indigo. The brand utilizes a 'moss green' palette (#2A5741) against warm off-white (#FAFAF8) to achieve a calming, organic salon aesthetic.",
+    "Implement a dual-role entry (Customer vs. Salon Owner) post-authentication using JWT. Ensure routing strictly separates the Customer marketplace tabs from the Seller Dashboard tabs.",
+    "For any image with text overlaid (like the Salon Profile cover image), you MUST use a vertical linear gradient scrim (transparent to surfaceInverse) to guarantee WCAG contrast compliance.",
+    "The Salon Owner dashboard should use a single-column layout prioritizing Today's Revenue and Quick Actions, avoiding dense unreadable charts. Make it scannable.",
+    "Ensure 'Book' and 'Confirm & Pay' buttons on the customer side are sticky at the bottom of the screen (using KeyboardAvoidingView where necessary) to optimize the booking thumb zone."
+  ]
+}
