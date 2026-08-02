@@ -64,6 +64,8 @@ export default function CustomerLayout() {
           tabBarButtonTestID: "tab-customer-profile",
         }}
       />
+      <Tabs.Screen name="salon/[id]" options={{ href: null }} />
+      <Tabs.Screen name="book/[serviceId]" options={{ href: null }} />
     </Tabs>
   );
 }

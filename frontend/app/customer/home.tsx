@@ -14,7 +14,8 @@ const CATEGORIES = ["All", "Hair", "Skin", "Nails", "Spa", "Grooming"];
 export default function CustomerHome() {
   const router = useRouter();
   const { user } = useAuth();
-  const [salons, setSalons] = useState<any[]>([]);
+  const [allSalons, setAllSalons] = useState<any[]>([]);
+  const [visible, setVisible] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [cat, setCat] = useState("All");
@@ -23,7 +24,14 @@ export default function CustomerHome() {
   const load = useCallback(async () => {
     try {
       const list = await api.listSalons(query || undefined);
-      setSalons(list);
+      // For each salon, load categories for filter matching
+      const enriched = await Promise.all(list.map(async (s: any) => {
+        try {
+          const cats = await api.listCategories(s.id);
+          return { ...s, _cats: cats.map((c: any) => c.name) };
+        } catch { return { ...s, _cats: [] }; }
+      }));
+      setAllSalons(enriched);
     } catch (e) {
       console.log(e);
     } finally {
@@ -32,9 +40,12 @@ export default function CustomerHome() {
     }
   }, [query]);
 
+  useEffect(() => { load(); }, [load]);
+
   useEffect(() => {
-    load();
-  }, [load]);
+    if (cat === "All") setVisible(allSalons);
+    else setVisible(allSalons.filter((s) => (s._cats || []).includes(cat)));
+  }, [cat, allSalons]);
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.surface }} edges={["top"]}>
@@ -80,11 +91,11 @@ export default function CustomerHome() {
 
         {loading ? (
           <ActivityIndicator style={{ marginTop: spacing.xxl }} color={colors.brand} />
-        ) : salons.length === 0 ? (
-          <EmptyState title="No salons found" subtitle="Try a different search" icon="scissors" />
+        ) : visible.length === 0 ? (
+          <EmptyState title="No salons found" subtitle="Try a different search or category" icon="scissors" />
         ) : (
           <View style={{ paddingHorizontal: spacing.xl, paddingTop: spacing.lg, gap: spacing.lg }}>
-            {salons.map((s) => (
+            {visible.map((s) => (
               <TouchableOpacity
                 key={s.id}
                 onPress={() => router.push(`/customer/salon/${s.id}` as any)}

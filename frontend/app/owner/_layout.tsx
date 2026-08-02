@@ -30,6 +30,9 @@ export default function OwnerLayout() {
       <Tabs.Screen name="bookings" options={{ title: "Bookings", tabBarIcon: ({ color, size }) => <Feather name="calendar" size={size} color={color} />, tabBarButtonTestID: "tab-owner-bookings" }} />
       <Tabs.Screen name="services" options={{ title: "Services", tabBarIcon: ({ color, size }) => <Feather name="scissors" size={size} color={color} />, tabBarButtonTestID: "tab-owner-services" }} />
       <Tabs.Screen name="profile" options={{ title: "Profile", tabBarIcon: ({ color, size }) => <Feather name="user" size={size} color={color} />, tabBarButtonTestID: "tab-owner-profile" }} />
+      <Tabs.Screen name="service/new" options={{ href: null }} />
+      <Tabs.Screen name="category" options={{ href: null }} />
+      <Tabs.Screen name="transactions" options={{ href: null }} />
     </Tabs>
   );
 }
