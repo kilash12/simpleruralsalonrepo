@@ -1,0 +1,46 @@
+{
+  "summary": "Backend 22/22 pytest cases passed including REAL Stripe checkout URL generation, role guards, CRUD, bookings, reviews, notifications, dashboard. Frontend flow tested end-to-end after fixing a CRITICAL bug: api.getService was missing from src/api.ts which crashed the booking screen with 'api.getService is not a function'. After the fix, booking flow, bookings list, notifications, profile/logout, owner dashboard all render correctly. High-priority UI issue: expo-router auto-registers dynamic subroutes as bottom tabs (book/[serviceId], salon/[id] on customer; category, service/new, transactions on owner) causing bogus tab items. Content-mismatch: seed generates 10 services/salon, PRD asked for 30.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/seed", "issue": "Seed inserts only 10 services per salon, PRD/spec asked for 30 services per salon."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "customer/book/[serviceId].tsx", "issue": "Called api.getService(serviceId) but method did not exist in src/api.ts, screen threw '_srcApi.api.getService is not a function' and booking flow was broken. FIXED by adding getService in src/api.ts hitting GET /api/services/{id}.", "testID": "n/a", "priority": "CRITICAL (FIXED)"},
+      {"component": "customer/_layout.tsx", "issue": "Bottom tab bar shows extra tabs 'book/[se...' and 'salon/[id...' because the dynamic routes app/customer/book/[serviceId].tsx and app/customer/salon/[id].tsx are auto-registered by <Tabs>. Add <Tabs.Screen name='book/[serviceId]' options={{ href: null }} /> and same for salon/[id] to hide them.", "testID": "tab-*", "priority": "HIGH"},
+      {"component": "owner/_layout.tsx", "issue": "Bottom tab bar shows extra tabs 'category', 'service...', 'transa...' (from category.tsx, service/new.tsx, transactions.tsx). Hide them with href: null in Tabs.Screen options.", "testID": "tab-*", "priority": "HIGH"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "customer/home.tsx", "issues": ["Search Input is wrapped in a flex row with a Feather icon but Input renders its own label/border so the search icon sits outside the input box – small visual polish."]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_ruralsalon_api.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "Hide non-tab screens in app/customer/_layout.tsx and app/owner/_layout.tsx by declaring Tabs.Screen entries for the dynamic/sub routes with options={{ href: null }} (book/[serviceId], salon/[id], category, service/new, transactions).",
+    "Expand seed to create 30 services per salon as originally requested (currently 10). Consider expanding services_defs or generating variants per category.",
+    "(Optional) Add error UI on customer/book screen when api.getService fails so a broken API surface doesn't render a blank picker."
+  ],
+  "critical_code_review_comments": [
+    "src/api.ts must expose every backend endpoint the app uses – add lightweight integration smoke that imports api and checks all consumed methods exist to catch this earlier.",
+    "server.py is 794 lines in one file; consider splitting into routers (auth, salons, bookings, payments, seed) once feature-complete.",
+    "customer/home.tsx CATEGORY chip filter state 'cat' is captured but never actually filters the salons list from the API (dead UI)."
+  ],
+  "updated_files": [
+    "/app/frontend/src/api.ts (added getService)",
+    "/app/backend/tests/test_ruralsalon_api.py (new pytest suite)",
+    "/app/backend/tests/conftest.py"
+  ],
+  "success_rate": {"backend": "100% (22/22)", "frontend": "~85% (booking flow now works after fix; tab-bar layout bug remains)"},
+  "seed_data_creation": "Used existing POST /api/seed (idempotent). Demo accounts customer@demo.com/password123 and owner@demo.com/password123 verified.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Backend test suite is at /app/backend/tests/test_ruralsalon_api.py – run: EXPO_PUBLIC_BACKEND_URL=<public url> pytest backend/tests/. Frontend booking flow requires api.getService (fixed). Remaining UI issue: bottom tabs on customer & owner include dynamic routes that must be hidden via href:null once main agent fixes _layout.tsx. Stripe REAL test key works, checkout returns real checkout.stripe.com URL; do NOT actually complete payment.",
+  "rca_of_issue": "Booking crash RCA: BookScreen calls api.getService(serviceId) inside useEffect. src/api.ts did not export getService – it only had listServices(salonId). Result: TypeError '_srcApi.api.getService is not a function' rendered a red-screen error preventing any further flow. Mitigation: added `getService: (serviceId) => req(/services/{serviceId})` mapping to existing backend endpoint GET /api/services/{service_id}. Verified booking screen now renders time picker and Review booking button."
+}
